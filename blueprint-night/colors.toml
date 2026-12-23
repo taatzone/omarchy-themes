@@ -1,0 +1,32 @@
+# White ink on blueprint paper, with an orange pencil for the marks that matter.
+mode = "dark"
+
+accent = "#8fc4f5"
+selection = "#1f5288"
+muted = "#5a88b8"
+
+background = "#0a2a4c"
+dark_background = "#08223e"
+darker_background = "#061a30"
+lighter_background = "#123a64"
+
+foreground = "#dcebfa"
+dark_foreground = "#8fb2d6"
+light_foreground = "#e8f2fd"
+bright_foreground = "#f2f8ff"
+
+red = "#ff8f80"
+yellow = "#f5d27a"
+orange = "#ffb38a"
+green = "#8fd9a8"
+cyan = "#7fd6e6"
+blue = "#8fbbe6"
+magenta = "#c7b0f5"
+brown = "#c49a78"
+
+bright_red = "#ffaa9e"
+bright_yellow = "#ffe29b"
+bright_green = "#adebc1"
+bright_cyan = "#a3e6f2"
+bright_blue = "#b3d6f7"
+bright_magenta = "#dacbfa"

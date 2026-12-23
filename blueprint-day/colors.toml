@@ -1,0 +1,32 @@
+# Blue ink on white drafting paper, with a red pencil for the marks that matter.
+mode = "light"
+
+accent = "#1d5aa6"
+selection = "#cfe0f3"
+muted = "#8fabcc"
+
+background = "#f7fafd"
+dark_background = "#e9f0f7"
+darker_background = "#dbe6f1"
+lighter_background = "#e3ecf6"
+
+foreground = "#123f7a"
+dark_foreground = "#56789f"
+light_foreground = "#1f4d88"
+bright_foreground = "#0b2d5b"
+
+red = "#c8452b"
+yellow = "#94690a"
+orange = "#c2591f"
+green = "#2c7a4b"
+cyan = "#17788a"
+blue = "#1d5aa6"
+magenta = "#7a4fb5"
+brown = "#80563a"
+
+bright_red = "#b03318"
+bright_yellow = "#7d5800"
+bright_green = "#1f663b"
+bright_cyan = "#0f6575"
+bright_blue = "#164a8c"
+bright_magenta = "#663da0"
