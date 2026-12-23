@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Draws the wallpapers as SVG pages, from the same drawing code as github.com/taatzone.
 
-Run: python3 scripts/wallpapers.py OUTDIR, then node scripts/render.cjs OUTDIR
+Run: python3 scripts/wallpapers.py OUTDIR [WORD], then node scripts/render.cjs OUTDIR [THEMES]
+WORD is the name in the corner of the first one (letters: a e n o r t u y z).
 Needs the profile's repo next to this one (../taatzone-profile) for the name and the figures.
 """
 import importlib.util
@@ -13,7 +14,10 @@ spec = importlib.util.spec_from_file_location("profile_build", ROOT.parent / "ta
 b = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(b)
 out = Path(sys.argv[1]); out.mkdir(parents=True, exist_ok=True)
+WORD = sys.argv[2] if len(sys.argv) > 2 else "yourzone"
 W, H, M = 2560, 1440, 56
+LETTERS = dict(b.LETTERS, y=("M4-60L26-2M48-60L22 12Q16 26 4 26", 52, []), u=("M4-60V-24A22 24 0 0 0 48-24V-60M48-24V0", 52, [(26, -24, 22, 24)]),
+               r=("M4 0V-60M4-36Q6-60 32-60", 34, []))
 for p in b.PLUGINS:
     p["status"] = "listed"                       # no review marks on a wallpaper
 
@@ -41,6 +45,39 @@ def page(name, mode, c, body, title, k=2):
     mid, edge = (("#2368ad", .30), ("#03101f", .55)) if mode == "night" else (("#ffffff", .6), ("#c9dcef", .4))
     shade = f'<defs><radialGradient id="shade" cx=".5" cy=".45" r=".78"><stop offset="0" stop-color="{mid[0]}" stop-opacity="{mid[1]}"/><stop offset=".5" stop-color="{c["paper"]}" stop-opacity="0"/><stop offset=".5" stop-color="{edge[0]}" stop-opacity="0"/><stop offset="1" stop-color="{edge[0]}" stop-opacity="{edge[1]}"/></radialGradient></defs>'
     (out / f"{mode}-{name}.html").write_text(f'<!doctype html><meta charset="utf-8"><style>body{{margin:0}}{css}.s .i{{stroke-width:2.6}}.s .t{{stroke-width:1.5}}</style><svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{shade}{b.grid(c)}{d}{body}</svg>')
+
+
+def wordmark(word, c, x0=170, base=1180, k=1.12):
+    """The name, small and in the lower left corner, with its construction lines and sizes."""
+    gap, half = 24, 7.6
+    total = sum(LETTERS[ch][1] for ch in word) + gap * (len(word) - 1)
+    left, right = x0 - half * k, x0 + total * k + half * k
+    tall = any(ch in "t" for ch in word)
+    top, xh, low = base - ((86 if tall else 60) + half) * k, base - (60 + half) * k, base + half * k
+    g = "".join(f'<path class="t" d="M{left - 46:.1f} {y:.1f}H{right + 80:.1f}"/>' for y in sorted({top, xh, low}))
+    g += "".join(f'<path class="t c" opacity=".6" d="M{left - 24:.1f} {y:.1f}H{right + 24:.1f}"/>' for y in (base, base - 60 * k))
+    rounds = edge = hatch = bone = ""
+    x = 0
+    for i, ch in enumerate(word):
+        d, w, circles = LETTERS[ch]
+        t = f'<g transform="translate({x0 + x * k:.1f} {base}) scale({k})">'
+        pen = 'fill="none" stroke-linejoin="round" stroke-linecap="round"'
+        rounds += t + "".join(f'<ellipse class="t" cx="{a}" cy="{e}" rx="{p}" ry="{q}"/><path class="t c" d="M{a - p - 9} {e}h{2 * p + 18}M{a} {e - q - 9}v{2 * q + 18}"/>' for a, e, p, q in circles) + "</g>"
+        edge += f'{t}<path d="{d}" {pen} stroke="{c["ink"]}" stroke-width="{2 * half}"/><path d="{d}" {pen} stroke="{c["paper"]}" stroke-width="{2 * half - 4.4}"/></g>'
+        hatch += f'{t}<path d="{d}" {pen} stroke="url(#hatch)" stroke-width="{2 * half - 4.4}"/></g>'
+        bone += f'{t}<path d="{d}" {pen} stroke="{c["ink"]}" stroke-width="2"/></g>'
+        if i:
+            g += f'<path class="t h" opacity=".55" d="M{x0 + (x - gap / 2) * k:.1f} {top - 26:.1f}V{low + 14:.1f}"/>'
+        x += w + gap
+    def size(x1, y1, x2, y2, label):
+        mx, my, flat = (x1 + x2) / 2, (y1 + y2) / 2, y1 == y2
+        a = f"M{x1 + 11:.1f} {y1 - 4:.1f}L{x1:.1f} {y1:.1f}L{x1 + 11:.1f} {y1 + 4:.1f}M{x2 - 11:.1f} {y1 - 4:.1f}L{x2:.1f} {y1:.1f}L{x2 - 11:.1f} {y1 + 4:.1f}" if flat else f"M{x1 - 4:.1f} {y1 + 11:.1f}L{x1:.1f} {y1:.1f}L{x1 + 4:.1f} {y1 + 11:.1f}M{x1 - 4:.1f} {y2 - 11:.1f}L{x1:.1f} {y2:.1f}L{x1 + 4:.1f} {y2 - 11:.1f}"
+        shaft = f"M{x1:.1f} {y1:.1f}H{mx - 30:.1f}M{mx + 30:.1f} {y1:.1f}H{x2:.1f}" if flat else f"M{x1:.1f} {y1:.1f}V{y2:.1f}"
+        return f'<path class="t" d="{shaft}{a}"/>' + (b.text(mx, y1 + 6, label, 18, c["ink"]) if flat else b.text(x1 + 12, my + 6, label, 18, c["ink"], "start"))
+    drop = 74 if "y" in word else 56                 # room for the tail of a y
+    g += f'<path class="t" d="M{left:.1f} {low + 8:.1f}V{low + drop + 10:.1f}M{right:.1f} {low + 8:.1f}V{low + drop + 10:.1f}"/>'
+    g += size(left, low + drop, right, low + drop, f"{right - left:.0f}") + size(right + 52, top, right + 52, low, f"{low - top:.0f}")
+    return f'<g class="s">{g}{rounds}{edge}{hatch}{bone}</g>'
 
 
 def machine(c):
@@ -101,9 +138,8 @@ def machine(c):
 for mode, c in (("night", dict(b.NIGHT, paper="#0c3158")), ("day", b.DAY)):
     got = {}
     b.save = lambda name, m, c, x, y, w, h, body, label, css="": got.__setitem__(name, (x, y, w, h, body))
-    b.sheet(mode, c); b.drawings(mode, c)
-    k = 2.62
-    page("1-taatzone", mode, c, f'<g transform="translate({(W - 880 * k) / 2:.0f} 250) scale({k})">{got["sheet"][4]}</g>', "wordmark")
+    b.drawings(mode, c)
+    page(f"1-{WORD}", mode, c, wordmark(WORD, c), "name")
     page("2-laptop", mode, c, machine(c), "laptop, apart")
     figs = "".join(v[4] for n, v in got.items() if n.startswith("fig-"))
     k, x0, y0 = 2.42, b.L, b.FIGS

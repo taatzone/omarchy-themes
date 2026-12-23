@@ -14,12 +14,12 @@ A drafting table for your desktop, in two versions.
 
 ![Blueprint Day](blueprint-day/preview.png)
 
-Each has four wallpapers at 2560×1440: a wordmark, a laptop taken apart, a sheet of figures, and a blank sheet for when you want quiet.
+Each has four wallpapers at 2560×1440: a small "yourzone" in the corner, a laptop taken apart, a sheet of figures, and a blank sheet for when you want quiet.
 
 | | |
 |---|---|
 | ![A laptop taken apart, layer by layer](blueprint-night/backgrounds/2-laptop.png) | ![Twelve small drawings](blueprint-night/backgrounds/3-figures.png) |
-| ![A blank blueprint sheet](blueprint-night/backgrounds/4-blank.png) | ![The taatzone wordmark](blueprint-night/backgrounds/1-taatzone.png) |
+| ![A blank blueprint sheet](blueprint-night/backgrounds/4-blank.png) | ![A blueprint sheet with yourzone drawn small in the corner](blueprint-night/backgrounds/1-yourzone.png) |
 
 ## Matrix Decay
 
