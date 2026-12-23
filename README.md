@@ -27,11 +27,11 @@ Neon green on near-black, for code that's falling apart.
 
 ![Matrix Decay](matrix-decay/preview.png)
 
-Four wallpapers at 2560×1440: falling code, the taatzone wordmark, a quiet corner of embers, and plain green.
+Four wallpapers at 2560×1440: falling code, a small "yourzone" in the corner, a patch of embers, and plain green.
 
 | | |
 |---|---|
-| ![Falling green code with pieces missing](matrix-decay/backgrounds/1-rain.jpg) | ![taatzone written in green code](matrix-decay/backgrounds/2-wordmark.jpg) |
+| ![Falling green code with pieces missing](matrix-decay/backgrounds/1-rain.jpg) | ![Falling code with yourzone small in the corner](matrix-decay/backgrounds/2-yourzone.jpg) |
 | ![Faint code in one corner](matrix-decay/backgrounds/3-embers.jpg) | ![Plain neon green](matrix-decay/backgrounds/4-solid-green.png) |
 
 ## Install
